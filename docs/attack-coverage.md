@@ -2,7 +2,7 @@
 
 | Detection | Enterprise ATT&CK techniques |
 | --- | --- |
-| [ID001](../detections/ID001-token-replay/README.md) Token replay across countries or ASNs | [T1550.001 Application Access Token](https://attack.mitre.org/techniques/T1550/001/), [T1528 Steal Application Access Token](https://attack.mitre.org/techniques/T1528/) |
+| [ID001](../detections/ID001-token-replay/README.md) Token replay across countries or ASNs | [T1550.001 Application Access Token](https://attack.mitre.org/techniques/T1550/001/); related to [T1528](https://attack.mitre.org/techniques/T1528/) |
 | [ID002](../detections/ID002-device-code-phishing/README.md) Device code phishing | [T1566.002 Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/), [T1528 Steal Application Access Token](https://attack.mitre.org/techniques/T1528/) |
 | [ID003](../detections/ID003-aitm/README.md) AiTM sign-in and session reuse | [T1557 Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557/), [T1550.001 Application Access Token](https://attack.mitre.org/techniques/T1550/001/) |
 | [ID004](../detections/ID004-mfa-fatigue/README.md) MFA failures followed by success | [T1621 Multi-Factor Authentication Request Generation](https://attack.mitre.org/techniques/T1621/) |

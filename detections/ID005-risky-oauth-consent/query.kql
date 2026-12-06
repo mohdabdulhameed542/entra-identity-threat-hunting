@@ -1,5 +1,5 @@
 // Risky OAuth consent
-// Find newly added risky delegated scopes in user-context consent or administrator consent for all principals.
+// Find user-context consent that adds a risky delegated scope, and any administrator consent granted for all principals.
 // A consent grant can precede token theft (related ATT&CK technique T1528).
 // Table AuditLogs. Entra ID P1 and diagnostic export.
 // Approved integrations may need broad permissions or offline access.

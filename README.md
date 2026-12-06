@@ -25,7 +25,7 @@ All hunts require diagnostic export to Log Analytics. Entra ID P1 covers most hu
 
 | Detection | ATT&CK | Tables | Licence |
 | --- | --- | --- | --- |
-| [ID001 Token replay across countries or ASNs](detections/ID001-token-replay/README.md) | T1550.001, T1528 | `SigninLogs`, `AADNonInteractiveUserSignInLogs` | P1 for KQL, P2 for Sigma |
+| [ID001 Token replay across countries or ASNs](detections/ID001-token-replay/README.md) | T1550.001, related to T1528 | `SigninLogs`, `AADNonInteractiveUserSignInLogs` | P1 for KQL, P2 for Sigma |
 | [ID002 Device code phishing](detections/ID002-device-code-phishing/README.md) | T1566.002, T1528 | `SigninLogs` | P1 |
 | [ID003 AiTM sign-in and session reuse](detections/ID003-aitm/README.md) | T1557, T1550.001 | `SigninLogs`, `AADNonInteractiveUserSignInLogs`, `AADUserRiskEvents` | P2; AiTM risk detection needs Microsoft 365 E5 with EMS E5 |
 | [ID004 MFA failures followed by success](detections/ID004-mfa-fatigue/README.md) | T1621 | `SigninLogs` | P1 |

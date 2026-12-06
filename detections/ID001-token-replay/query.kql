@@ -1,6 +1,6 @@
 // Token replay across countries or ASNs
 // Find successful uses of one user session from different countries or ASNs.
-// ATT&CK T1550.001, T1528
+// ATT&CK T1550.001 (related: T1528)
 // Tables SigninLogs, AADNonInteractiveUserSignInLogs. Entra ID P1 and diagnostic export.
 // VPN egress, roaming and IP geolocation errors can change location or ASN.
 let lookback = 1d;
