@@ -20,11 +20,12 @@ AuditLogs
     mv-expand Property = Target.modifiedProperties
     | extend NewSetting = parse_json(tostring(Property.newValue)),
         OldSetting = parse_json(tostring(Property.oldValue))
+    | extend InboundProperty = tostring(Property.displayName) in~ ("userSyncInbound", "userSyncInbound.isSyncAllowed", "isSyncAllowed")
+    // A bare isSyncAllowed value counts only when the property itself is the inbound user sync setting.
     | extend NewFlag = coalesce(tobool(NewSetting.userSyncInbound.isSyncAllowed),
-            tobool(NewSetting.isSyncAllowed),
-            iff(tostring(Property.displayName) in~ ("isSyncAllowed", "userSyncInbound"), tobool(NewSetting), bool(null))),
+            iff(InboundProperty, coalesce(tobool(NewSetting.isSyncAllowed), tobool(NewSetting)), bool(null))),
         OldFlag = coalesce(tobool(OldSetting.userSyncInbound.isSyncAllowed),
-            tobool(OldSetting.isSyncAllowed), tobool(OldSetting))
+            iff(InboundProperty, coalesce(tobool(OldSetting.isSyncAllowed), tobool(OldSetting)), bool(null)))
     | summarize PreviousInboundSyncStates = make_set_if(
         iff(isnull(OldFlag), "unknown", tostring(OldFlag)),
         NewFlag == true and (OldFlag == false or isnull(OldFlag)))
