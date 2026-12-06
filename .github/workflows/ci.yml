@@ -17,7 +17,5 @@ jobs:
       - run: ruff check .
       - run: mypy --strict
       - run: pytest
-      - run: >-
-          sigma check --file-pattern "azure_*.yml" --fail-on-issues --exclude number_as_string detections/
-          --exclude duplicate_filename --exclude filename_length
-          --exclude number_as_string detections/
+      - run: ruff format --check .
+      - run: sigma check --file-pattern "azure_*.yml" --fail-on-issues --exclude number_as_string detections/
