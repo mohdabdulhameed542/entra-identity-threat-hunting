@@ -1,8 +1,7 @@
 id: ID005
 title: "Risky OAuth consent"
-attack:
-  - id: T1528
-    name: Steal Application Access Token
+description: "Risky consent can precede token theft (related ATT&CK technique T1528). Consent alone does not show token theft."
+attack: []
 tables:
   - AuditLogs
 licence: "Microsoft Entra ID P1; diagnostic export to Log Analytics"

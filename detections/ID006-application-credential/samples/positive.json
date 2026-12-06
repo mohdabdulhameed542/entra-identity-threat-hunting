@@ -2,7 +2,7 @@
   {
     "TimeGenerated": "2026-12-05T08:30:00Z",
     "AADTenantId": "00000000-0000-0000-0000-000000000000",
-    "Id": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000010",
     "ActivityDisplayName": "Add service principal credentials",
     "Result": "success",
     "InitiatedBy": {
@@ -14,7 +14,7 @@
     },
     "TargetResources": [
       {
-        "id": "00000000-0000-0000-0000-000000000000",
+        "id": "00000000-0000-0000-0000-000000000011",
         "type": "ServicePrincipal",
         "displayName": "Example app"
       }
@@ -26,6 +26,12 @@
     "Id": "00000000-0000-0000-0000-000000000001",
     "ActivityDisplayName": "Update application - Certificates and secrets management",
     "Result": "success",
+    "AdditionalDetails": [
+      {
+        "key": "AppId",
+        "value": "00000000-0000-0000-0000-000000000004"
+      }
+    ],
     "TargetResources": [
       {
         "id": "00000000-0000-0000-0000-000000000002",
@@ -42,21 +48,38 @@
     ]
   },
   {
-    "TimeGenerated": "2026-12-05T08:40:00Z",
+    "TimeGenerated": "2026-12-05T08:50:00Z",
     "AADTenantId": "00000000-0000-0000-0000-000000000000",
-    "AppId": "00000000-0000-0000-0000-000000000000",
-    "ServicePrincipalId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
     "IPAddress": "203.0.113.20",
     "ResultType": "0",
     "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000003"
   },
   {
-    "TimeGenerated": "2026-12-04T08:40:00Z",
+    "TimeGenerated": "2026-12-05T08:40:00Z",
     "AADTenantId": "00000000-0000-0000-0000-000000000000",
-    "AppId": "00000000-0000-0000-0000-000000000000",
-    "ServicePrincipalId": "00000000-0000-0000-0000-000000000000",
-    "IPAddress": "192.0.2.20",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.20",
     "ResultType": "0",
-    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000000"
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000003"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:55:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.21",
+    "ResultType": "0"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:31:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000012",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000011",
+    "IPAddress": "203.0.113.22",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000013"
   }
 ]

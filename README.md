@@ -1,6 +1,6 @@
 # entra-identity-threat-hunting
 
-KQL hunts and Sigma rules for identity attacks in Microsoft Entra logs: token replay, device code phishing, AiTM, MFA fatigue, risky OAuth consent, application credential abuse, PRT access attempts, cross-tenant sync changes, PIM misuse and Graph reconnaissance. Most public identity detections ship without test data, so each one here carries an ATT&CK mapping, the exact log source and licence it needs, synthetic positive and negative events, and a test that checks every column against the published table schema.
+KQL hunts and Sigma rules for identity attacks in Microsoft Entra logs, covering token replay, device code phishing, AiTM, MFA fatigue, risky OAuth consent, application credential abuse, PRT access attempts, cross-tenant sync changes, PIM misuse and Graph reconnaissance. Each detection lists its log sources and licence and includes synthetic positive and negative events. Local tests check KQL column names against the saved table schemas.
 
 ## Quickstart
 
@@ -29,10 +29,10 @@ All hunts require diagnostic export to Log Analytics. The table uses Microsoft E
 | [ID002 Device code phishing](detections/ID002-device-code-phishing/README.md) | T1566.002, T1528 | `SigninLogs` | P1 |
 | [ID003 AiTM sign-in and session reuse](detections/ID003-aitm/README.md) | T1557, T1550.001 | `SigninLogs`, `AADNonInteractiveUserSignInLogs`, `AADUserRiskEvents` | P2; AiTM risk detection needs Microsoft 365 E5 with EMS E5 |
 | [ID004 MFA failures followed by success](detections/ID004-mfa-fatigue/README.md) | T1621 | `SigninLogs` | P1 |
-| [ID005 Risky OAuth consent](detections/ID005-risky-oauth-consent/README.md) | T1528 | `AuditLogs` | P1 |
+| [ID005 Risky OAuth consent](detections/ID005-risky-oauth-consent/README.md) | Related to T1528. Consent alone does not show token theft. | `AuditLogs` | P1 |
 | [ID006 Application credential followed by sign-in from a new IP](detections/ID006-application-credential/README.md) | T1098.001 | `AuditLogs`, `AADServicePrincipalSignInLogs` | P1 |
 | [ID007 Primary refresh token access attempt](detections/ID007-prt-abuse/README.md) | T1528 | `AADUserRiskEvents` | P2 with Defender for Cloud Apps, or Microsoft 365 E5 with EMS E5; signal from Defender for Endpoint |
-| [ID008 Unapproved cross-tenant access and sync changes](detections/ID008-cross-tenant-sync/README.md) | T1136.003, T1484.002 | `AuditLogs` | P1; sync licensing varies by scenario |
+| [ID008 Unapproved cross-tenant access and sync changes](detections/ID008-cross-tenant-sync/README.md) | T1136.003, T1484.002 | `AuditLogs` | P1. Relevant only where cross-tenant sync is configured; sync licensing varies by scenario |
 | [ID009 Unusual PIM activation or permanent assignment outside PIM](detections/ID009-pim-misuse/README.md) | T1098.003 | `AuditLogs` | P2 or ID Governance for PIM |
 | [ID010 Microsoft Graph directory enumeration burst](detections/ID010-graph-reconnaissance/README.md) | T1087.004, T1069.003, T1526 | `MicrosoftGraphActivityLogs` | P1 |
 
@@ -57,4 +57,4 @@ Sigma uses the Azure `signinlogs`, `auditlogs`, and `riskdetection` services. Th
 
 ## Limitations
 
-Local tests check KQL column names against the supplied schemas and evaluate Sigma on synthetic events. The KQL has not been tested against live tenant data. Tune thresholds, allowlists, and hours for your tenant. Missing telemetry, short retention, and late risk events can reduce coverage.
+Local tests cover table schemas and single-event Sigma matches on synthetic data. Tune thresholds, allowlists, and hours for your tenant. Missing telemetry, short retention, and late risk events can reduce coverage.

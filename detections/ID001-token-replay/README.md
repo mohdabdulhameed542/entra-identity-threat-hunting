@@ -1,14 +1,14 @@
 # ID001 Token replay across countries or ASNs
 
-Finds successful sign-ins that reuse one user session across countries or ASNs in 15 minutes. A stolen token can let an attacker reuse an authenticated session.
+The hunt pairs successful sign-ins that share a user session and occur within 15 minutes of each other. A change in country or ASN qualifies the pair.
 
 ## Quickstart
 
-Stream the categories in [meta.yml](meta.yml) to Log Analytics. Paste [query.kql](query.kql) into the workspace or Microsoft Sentinel Logs. Set the time picker to cover the lookback and any baseline.
+Send interactive and non-interactive sign-ins to the same Log Analytics workspace. Run [query.kql](query.kql) over the lookback plus the replay window.
 
 ## Tuning
 
-Set `lookback` and `replay_window` for your sign-in volume. Check VPN and mobile egress before escalating.
+Check VPN and mobile egress before escalating. Adjust `lookback` and `replay_window` for your sign-in volume.
 
 ## Limitations
 

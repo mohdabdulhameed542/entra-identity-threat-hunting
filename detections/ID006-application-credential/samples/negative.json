@@ -14,5 +14,41 @@
     "IPAddress": "192.0.2.20",
     "ResultType": "0",
     "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:38:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.23",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000006"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:39:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000006"
+  },
+  {
+    "TimeGenerated": "2026-12-04T08:40:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "192.0.2.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000006"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:45:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "192.0.2.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000003"
   }
 ]

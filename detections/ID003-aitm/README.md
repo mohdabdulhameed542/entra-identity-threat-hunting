@@ -1,15 +1,15 @@
 # ID003 AiTM sign-in and session reuse
 
-Finds a successful interactive sign-in followed by session reuse from another IP or ASN and a related Identity Protection risk event. A reverse proxy can capture and replay session material.
+A reverse proxy can capture session material for replay. This hunt pairs a successful interactive sign-in with later use of the same session from another IP or ASN and a related Identity Protection risk event.
 
 ## Quickstart
 
-Stream the categories in [meta.yml](meta.yml) to Log Analytics. Paste [query.kql](query.kql) into the workspace or Microsoft Sentinel Logs. Set the time picker to cover the lookback and any baseline.
+Export both sign-in categories and `UserRiskEvents` to one workspace before running [query.kql](query.kql). Include the replay window in addition to the lookback.
 
 ## Tuning
 
-Set `replay_window` for expected network transitions. Increase `lookback` when investigating offline risk detections.
+Offline risk detections can arrive late, so increase `lookback` when investigating them. Adjust `replay_window` for expected network transitions.
 
 ## Limitations
 
-Sigma matches one user-risk event. The query requires the risk event to share a user and correlation ID with either sign-in, so risks without a usable correlation ID are skipped.
+The KQL join requires a matching user and correlation ID on a risk event and either sign-in. Sigma matches the risk event on its own.

@@ -13,7 +13,7 @@ KEYWORDS = set(
 )
 FUNCTIONS = set(
     """
-    ago array_concat array_length bin case coalesce count countif datetime_part
+    ago arg_min array_concat array_length bin case coalesce count countif datetime_part
     datetime_utc_to_local dayofweek dynamic extract extract_all iff isempty isnotempty
     make_set materialize max min not
     pack_array parse_json set_difference set_intersect split strcmp strlen take_any take_anyif

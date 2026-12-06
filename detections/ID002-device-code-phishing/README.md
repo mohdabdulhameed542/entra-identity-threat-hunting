@@ -1,14 +1,14 @@
 # ID002 Device code phishing
 
-Finds device code sign-ins and flags users with no device code activity in the preceding 14-day baseline. Device code phishing can cause a victim to authorize a session the attacker controls.
+Device code phishing can cause a victim to authorize a session the attacker controls. The query flags device code sign-ins by users with no activity on that flow in the preceding 14-day baseline.
 
 ## Quickstart
 
-Stream the categories in [meta.yml](meta.yml) to Log Analytics. Paste [query.kql](query.kql) into the workspace or Microsoft Sentinel Logs. Set the time picker to cover the lookback and any baseline.
+With `SigninLogs` populated, give [query.kql](query.kql) 15 days of history for the default one-day lookback and 14-day baseline.
 
 ## Tuning
 
-Set `only_new_users` to `true` to return only users absent from the baseline. Compare matching applications and devices with approved use.
+To focus on users absent from the baseline, set `only_new_users` to `true`. Compare matching applications and devices with approved use.
 
 ## Limitations
 

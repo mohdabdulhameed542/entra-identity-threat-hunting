@@ -41,7 +41,8 @@ def test_metadata(detection_dir: Path) -> None:
     assert len(strings(setup["categories"])) == len(tables)
 
     techniques = entries(meta["attack"])
-    assert techniques
+    if not techniques:
+        assert isinstance(meta.get("description"), str) and meta["description"]
     for technique in map(record, techniques):
         assert isinstance(technique["id"], str) and ATTACK_ID.fullmatch(technique["id"])
         assert isinstance(technique["name"], str) and technique["name"]

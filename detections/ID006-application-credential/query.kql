@@ -52,9 +52,12 @@ CredentialChanges
         and JoinId == ServicePrincipalId)
     or (JoinId == ClientAppId and JoinId == AppId)
     or (JoinId == ServicePrincipalCredentialKeyId and JoinId in (KeyIds))
+| extend CredentialKeyMatch = isnotempty(ServicePrincipalCredentialKeyId)
+    and ServicePrincipalCredentialKeyId in (KeyIds)
+| where CredentialKeyMatch or array_length(KeyIds) == 0 or isempty(ServicePrincipalCredentialKeyId)
 | join kind=inner FirstIpUse on AADTenantId, ServicePrincipalId, IPAddress
 | where FirstSeenIp > ChangeTime
+| summarize arg_min(TimeGenerated, *) by AADTenantId, ChangeId, ChangeTime, ServicePrincipalId, IPAddress
 | project TimeGenerated, AADTenantId, ChangeTime, ChangeId, ActivityDisplayName, AppId,
     ServicePrincipalId, IPAddress, FirstSeenIp, ServicePrincipalCredentialKeyId,
-    CredentialKeyMatch = ServicePrincipalCredentialKeyId in (KeyIds), AddedKeys = tostring(AddedKeys)
-| distinct *
+    CredentialKeyMatch, AddedKeys = tostring(AddedKeys)

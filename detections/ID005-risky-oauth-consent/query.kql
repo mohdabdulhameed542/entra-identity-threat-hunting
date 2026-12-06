@@ -1,6 +1,6 @@
 // Risky OAuth consent
 // Find risky user-context delegated consent or administrator consent for all principals.
-// ATT&CK T1528
+// A consent grant can precede token theft (related ATT&CK technique T1528).
 // Table AuditLogs. Entra ID P1 and diagnostic export.
 // Approved integrations may need broad permissions or offline access.
 let lookback = 1d;

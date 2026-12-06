@@ -1,0 +1,44 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T08:31:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "ChangeTime": "2026-12-05T08:30:00Z",
+    "ChangeId": "00000000-0000-0000-0000-000000000010",
+    "ActivityDisplayName": "Add service principal credentials",
+    "AppId": "00000000-0000-0000-0000-000000000012",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000011",
+    "IPAddress": "203.0.113.22",
+    "FirstSeenIp": "2026-12-05T08:31:00Z",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000013",
+    "CredentialKeyMatch": false,
+    "AddedKeys": ""
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:40:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "ChangeTime": "2026-12-05T08:35:00Z",
+    "ChangeId": "00000000-0000-0000-0000-000000000001",
+    "ActivityDisplayName": "Update application - Certificates and secrets management",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.20",
+    "FirstSeenIp": "2026-12-05T08:39:00Z",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000003",
+    "CredentialKeyMatch": true,
+    "AddedKeys": "[\"KeyIdentifier=00000000-0000-0000-0000-000000000003,KeyType=Password,KeyUsage=Verify,DisplayName=Example\"]"
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:55:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "ChangeTime": "2026-12-05T08:35:00Z",
+    "ChangeId": "00000000-0000-0000-0000-000000000001",
+    "ActivityDisplayName": "Update application - Certificates and secrets management",
+    "AppId": "00000000-0000-0000-0000-000000000004",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000005",
+    "IPAddress": "203.0.113.21",
+    "FirstSeenIp": "2026-12-05T08:55:00Z",
+    "ServicePrincipalCredentialKeyId": "",
+    "CredentialKeyMatch": false,
+    "AddedKeys": "[\"KeyIdentifier=00000000-0000-0000-0000-000000000003,KeyType=Password,KeyUsage=Verify,DisplayName=Example\"]"
+  }
+]

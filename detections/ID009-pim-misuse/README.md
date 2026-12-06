@@ -1,15 +1,15 @@
 # ID009 Unusual PIM activation or permanent assignment outside PIM
 
-Finds highly privileged role activations outside business hours or by rare activators. It also finds explicit permanent directory role assignments outside PIM, which can leave persistent administrative access.
+The activation branch flags highly privileged roles activated after hours or by people with few prior activations. The other branch finds explicit permanent directory role assignments outside PIM, which can leave persistent administrative access.
 
 ## Quickstart
 
-Stream the categories in [meta.yml](meta.yml) to Log Analytics. Paste [query.kql](query.kql) into the workspace or Microsoft Sentinel Logs. Set the time picker to cover the lookback and any baseline.
+The default [query](query.kql) needs 31 days of `AuditLogs` history for the one-day lookback and 30-day activation baseline.
 
 ## Tuning
 
-Set `business_timezone`, business hours, `privileged_roles`, and `rare_activation_max` for the tenant. Keep enough history for `baseline_window`.
+Use the tenant's timezone and business hours. Adjust `privileged_roles` and `rare_activation_max` for local role and activation patterns, and retain enough history for `baseline_window`.
 
 ## Limitations
 
-Sigma looks for one role event and has no time or frequency context. The permanent-assignment branch depends on the explicit operation name. Activation coverage depends on the role name in audit targets.
+The permanent-assignment branch depends on the explicit operation name, and activation coverage depends on the role name in audit targets. Sigma looks for one role event at a time.
