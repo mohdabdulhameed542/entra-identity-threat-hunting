@@ -18,6 +18,9 @@ vendor_values:
   - value: "Add member to role outside of PIM (permanent)"
     column: ActivityDisplayName
     source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+  - value: "Add member to role in PIM completed (permanent)"
+    column: ActivityDisplayName
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
   - value: "RoleManagement"
     column: Category
     source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities

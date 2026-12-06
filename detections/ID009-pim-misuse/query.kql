@@ -18,7 +18,8 @@ let RoleEvents = materialize(
     | where TimeGenerated >= hunt_start - baseline_window and Result =~ "success"
     | where Category =~ "RoleManagement"
     | where ActivityDisplayName in~ ("Add member to role completed (PIM activation)",
-        "Add member to role outside of PIM (permanent)")
+        "Add member to role outside of PIM (permanent)",
+        "Add member to role in PIM completed (permanent)")
     | mv-apply Target = TargetResources on (
         mv-apply Property = Target.modifiedProperties on (
             summarize ChangedRole = take_anyif(tostring(parse_json(tostring(Property.newValue))),
@@ -47,7 +48,8 @@ RoleEvents
 | extend LocalHour = datetime_part("hour", LocalTime), LocalDay = dayofweek(LocalTime)
 | extend OutsideHours = LocalHour < business_start_hour or LocalHour >= business_end_hour
     or LocalDay in (0d, 6d), RareActivator = isnotempty(ActivatingUser) and PriorCount <= rare_activation_max
-| where ActivityDisplayName =~ "Add member to role outside of PIM (permanent)"
+| where ActivityDisplayName in~ ("Add member to role outside of PIM (permanent)",
+        "Add member to role in PIM completed (permanent)")
     or (tolower(RoleName) in (privileged_roles) and (OutsideHours or RareActivator))
 | project TimeGenerated, AADTenantId, Id, ActivityDisplayName, RoleName, ActivatingUser,
     LocalTime, OutsideHours, PriorCount, RareActivator, InitiatedBy, TargetResources

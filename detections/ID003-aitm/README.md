@@ -10,6 +10,6 @@ Export both sign-in categories and `UserRiskEvents` to one workspace before runn
 
 Offline risk detections can arrive late, so increase `lookback` when investigating them. Adjust `replay_window` for expected network transitions.
 
-## Limitations
+## Known gaps
 
 The KQL join requires a matching user and correlation ID on a risk event and either sign-in. Sigma matches the risk event on its own.

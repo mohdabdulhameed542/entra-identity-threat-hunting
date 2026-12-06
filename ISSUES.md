@@ -1,45 +1,28 @@
-# Draft issues
+# Good first issues
 
-## Document a VPN egress tuning example
+## Document a VPN egress tuning example for ID001
 
-Labels `good first issue`, `documentation`
+Label: `documentation`
 
-Add an ID001 tuning example for sanctioned VPN egress that uses documentation IP addresses.
+Add a tuning section to the ID001 README that excludes sanctioned VPN egress, using documentation IP ranges. It should show where the filter goes and how to keep matches for unexpected networks.
 
-Acceptance criteria
+## Add Graph URI boundary samples for ID010
 
-- Show where the filter belongs and how it affects both sides of the comparison.
-- Explain how to retain matches for unexpected networks.
+Labels: `tests`, `good first issue`
 
-## Add Graph URI boundary samples
+Valid collection requests and look-alike single-resource paths need sample coverage.
 
-Labels `good first issue`, `tests`
+- A relative beta collection path and a directory role member endpoint.
+- Only the collection event matches the Sigma rule.
 
-Extend ID010 samples for valid collection requests and similar-looking single-resource paths.
+## Record the history the baseline hunts need
 
-Acceptance criteria
+Label: `documentation`
 
-- Cover a relative beta collection path and a directory role member endpoint.
-- Verify that only the collection event matches Sigma.
+ID002, ID006 and ID009 compare against earlier activity. Write down, per hunt, how many days of searchable data the defaults require (baseline plus hunt window) and what short retention does to the results. Put it in each hunt's README.
 
-## Record the required baseline history
+## Add consent scope look-alike samples for ID005
 
-Labels `good first issue`, `documentation`
+Labels: `tests`, `good first issue`
 
-Document how much searchable data the baseline-based hunts need with their default parameters.
-
-Acceptance criteria
-
-- Cover ID002, ID006, and ID009 and include the default hunt window in the total.
-- Explain how missing days of history affect interpretation.
-
-## Add consent scope lookalike samples
-
-Labels `good first issue`, `tests`
-
-Add ID005 negative samples with scopes that share a prefix with higher-risk scopes.
-
-Acceptance criteria
-
-- Include `Mail.ReadBasic` and `Mail.ReadWrite.Shared`.
-- Keep a matching exact-scope event and run the Sigma fixture checks.
+Add negative samples whose scopes share a prefix with risky ones, namely `Mail.ReadBasic` and `Mail.ReadWrite.Shared`. Keep an exact-scope positive and confirm the Sigma fixture test still passes.

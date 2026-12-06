@@ -1,6 +1,6 @@
 id: ID005
 title: "Risky OAuth consent"
-description: "Risky consent can precede token theft (related ATT&CK technique T1528). Consent alone does not show token theft."
+description: "Risky consent can precede token theft (related ATT&CK technique T1528)."
 attack: []
 tables:
   - AuditLogs

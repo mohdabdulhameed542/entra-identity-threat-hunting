@@ -5,6 +5,7 @@ Use Python 3.12 and run the same checks as CI from the repository root.
 ```sh
 python -m pip install -r requirements-dev.txt
 ruff check .
+ruff format --check .
 mypy --strict
 pytest
 sigma check --file-pattern "azure_*.yml" --fail-on-issues --exclude number_as_string detections/

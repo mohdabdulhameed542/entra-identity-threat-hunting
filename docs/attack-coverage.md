@@ -13,6 +13,6 @@
 | [ID009](../detections/ID009-pim-misuse/README.md) Unusual PIM activation or permanent assignment outside PIM | [T1098.003 Additional Cloud Roles](https://attack.mitre.org/techniques/T1098/003/) |
 | [ID010](../detections/ID010-graph-reconnaissance/README.md) Microsoft Graph directory enumeration burst | [T1087.004 Cloud Account](https://attack.mitre.org/techniques/T1087/004/), [T1069.003 Cloud Groups](https://attack.mitre.org/techniques/T1069/003/), [T1526 Cloud Service Discovery](https://attack.mitre.org/techniques/T1526/) |
 
-ID001 observes token use and ID007 observes a risk indicator for possible token access. The consent grant in ID005 can precede token theft. Consent alone does not show token theft. [Related technique T1528](https://attack.mitre.org/techniques/T1528/)
+ID001 observes token use and ID007 observes a risk indicator for possible token access. The consent grant in ID005 can precede token theft. [Related technique T1528](https://attack.mitre.org/techniques/T1528/)
 
-ID008 is relevant only where cross-tenant sync is configured. It observes settings that can permit account creation or role changes.
+ID008 observes cross-tenant access settings in any tenant that uses B2B, and inbound sync changes where cross-tenant synchronization is configured. Either can permit account creation or access to resources.

@@ -4,7 +4,6 @@ status: "experimental"
 description: >-
   Successful consent includes a high-risk delegated scope or applies to all principals.
   The grant can precede token theft (related ATT&CK technique T1528).
-  Consent alone does not show token theft.
 references:
   - "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs"
   - "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app"

@@ -8,9 +8,9 @@ Include what you found, how to reproduce it, and the impact you expect. You shou
 
 ## Scope
 
-In scope: code, scripts, templates and detection content in this repository.
+This repository holds KQL hunts, Sigma rules, synthetic samples and Python tests for Microsoft Entra logs. In scope: the test code, the CI workflow, and queries or rules that could expose data or run unsafe logic. Samples use placeholder values only.
 
-Out of scope: vulnerabilities in Microsoft, Okta, Google Cloud, AWS or other vendor services. Report those to the vendor.
+Problems in Microsoft Entra, Azure Monitor or Microsoft Sentinel themselves belong with Microsoft.
 
 ## Supported versions
 

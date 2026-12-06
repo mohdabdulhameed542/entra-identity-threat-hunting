@@ -6,7 +6,7 @@ Device code phishing can cause a victim to authorize a session the attacker cont
 
 With `SigninLogs` populated, give [query.kql](query.kql) 15 days of history for the default one-day lookback and 14-day baseline.
 
-## Tuning
+## Adjusting
 
 To focus on users absent from the baseline, set `only_new_users` to `true`. Compare matching applications and devices with approved use.
 

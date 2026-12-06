@@ -6,7 +6,7 @@
     "UserPrincipalName": "user@contoso.com",
     "SessionId": "00000000-0000-0000-0000-000000000000",
     "IPAddress": "192.0.2.10",
-    "ResultType": "50074",
+    "ResultType": "500121",
     "IsInteractive": true,
     "Id": "00000000-0000-0000-0000-000000000000"
   },

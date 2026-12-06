@@ -16,7 +16,7 @@ let SessionEvents = materialize(
         AADNonInteractiveUserSignInLogs
         | where TimeGenerated >= ago(lookback + replay_window) and ResultType in~ ("0", "Success")
         | project AADTenantId, UserId, SessionId, TimeGenerated, Id, IPAddress,
-            Country = toupper(coalesce(tostring(parse_json(LocationDetails).countryOrRegion), Location)),
+            Country = toupper(tostring(parse_json(LocationDetails).countryOrRegion)),
             Asn = tolong(AutonomousSystemNumber)
     )
     | where isnotempty(UserId) and isnotempty(SessionId)

@@ -2,7 +2,7 @@
 
 The hunt pairs successful sign-ins that share a user session and occur within 15 minutes of each other. A change in country or ASN qualifies the pair.
 
-## Quickstart
+## Running it
 
 Send interactive and non-interactive sign-ins to the same Log Analytics workspace. Run [query.kql](query.kql) over the lookback plus the replay window.
 

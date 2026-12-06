@@ -21,7 +21,7 @@ Local checks need Python 3.12 and the pinned packages. Running a hunt needs a re
 
 Use the Microsoft Entra **Security Administrator** role to configure diagnostic settings. Use **Log Analytics Reader** on the destination workspace to run the queries. The Entra admin center's Log Analytics entry point also requires **Reports Reader** in the tenant. For access through Microsoft Sentinel, use **Microsoft Sentinel Reader** on the Sentinel workspace resource group and the workspace log permissions. [Entra log integration](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) · [Log Analytics permissions](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics) · [Sentinel roles](https://learn.microsoft.com/en-us/azure/sentinel/roles)
 
-All hunts require diagnostic export to Log Analytics. The table uses Microsoft Entra ID P1 as the baseline for this workspace setup. Identity Protection and PIM have additional licence requirements.
+All hunts require diagnostic export to Log Analytics. Entra ID P1 covers most hunts. The Identity Protection and PIM based ones need higher licences, listed in the last column.
 
 | Detection | ATT&CK | Tables | Licence |
 | --- | --- | --- | --- |
@@ -29,10 +29,10 @@ All hunts require diagnostic export to Log Analytics. The table uses Microsoft E
 | [ID002 Device code phishing](detections/ID002-device-code-phishing/README.md) | T1566.002, T1528 | `SigninLogs` | P1 |
 | [ID003 AiTM sign-in and session reuse](detections/ID003-aitm/README.md) | T1557, T1550.001 | `SigninLogs`, `AADNonInteractiveUserSignInLogs`, `AADUserRiskEvents` | P2; AiTM risk detection needs Microsoft 365 E5 with EMS E5 |
 | [ID004 MFA failures followed by success](detections/ID004-mfa-fatigue/README.md) | T1621 | `SigninLogs` | P1 |
-| [ID005 Risky OAuth consent](detections/ID005-risky-oauth-consent/README.md) | Related to T1528. Consent alone does not show token theft. | `AuditLogs` | P1 |
+| [ID005 Risky OAuth consent](detections/ID005-risky-oauth-consent/README.md) | Related to T1528 | `AuditLogs` | P1 |
 | [ID006 Application credential followed by sign-in from a new IP](detections/ID006-application-credential/README.md) | T1098.001 | `AuditLogs`, `AADServicePrincipalSignInLogs` | P1 |
 | [ID007 Primary refresh token access attempt](detections/ID007-prt-abuse/README.md) | T1528 | `AADUserRiskEvents` | P2 with Defender for Cloud Apps, or Microsoft 365 E5 with EMS E5; signal from Defender for Endpoint |
-| [ID008 Unapproved cross-tenant access and sync changes](detections/ID008-cross-tenant-sync/README.md) | T1136.003, T1484.002 | `AuditLogs` | P1. Relevant only where cross-tenant sync is configured; sync licensing varies by scenario |
+| [ID008 Unapproved cross-tenant access and sync changes](detections/ID008-cross-tenant-sync/README.md) | T1136.003, T1484.002 | `AuditLogs` | P1. Access-setting branch applies wherever B2B is used; the sync branch needs cross-tenant synchronization, whose licensing varies by scenario |
 | [ID009 Unusual PIM activation or permanent assignment outside PIM](detections/ID009-pim-misuse/README.md) | T1098.003 | `AuditLogs` | P2 or ID Governance for PIM |
 | [ID010 Microsoft Graph directory enumeration burst](detections/ID010-graph-reconnaissance/README.md) | T1087.004, T1069.003, T1526 | `MicrosoftGraphActivityLogs` | P1 |
 

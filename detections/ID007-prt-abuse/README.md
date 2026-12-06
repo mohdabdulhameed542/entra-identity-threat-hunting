@@ -6,7 +6,7 @@ Identity Protection reports possible primary refresh token access under the `att
 
 The [query](query.kql) reads seven days of `AADUserRiskEvents` by default. Export `UserRiskEvents` to the workspace to populate that table.
 
-## Tuning
+## Triage and tuning
 
 Allow for offline detection delays in `lookback`. Review available device telemetry in Defender for Endpoint alongside the risk event.
 

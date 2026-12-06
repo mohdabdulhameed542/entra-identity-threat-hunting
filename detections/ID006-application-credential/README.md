@@ -2,7 +2,7 @@
 
 The hunt links credential additions to successful service principal sign-ins from IPs absent before the change. When both logs contain key IDs, the sign-in key ID must match an added key. If either side lacks a key ID, the hunt links the logs by service principal or application ID within the follow-up window. Each change, service principal, and IP combination returns the earliest qualifying sign-in.
 
-## Quickstart
+## Where to run
 
 Export `AuditLogs` and `ServicePrincipalSignInLogs` to one workspace. The defaults in [query.kql](query.kql) use 16 days of sign-in history, including the two-day change lookback and 14-day IP baseline.
 

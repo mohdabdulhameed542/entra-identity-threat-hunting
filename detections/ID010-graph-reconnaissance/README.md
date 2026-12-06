@@ -10,6 +10,6 @@ Enable `MicrosoftGraphActivityLogs` export, then run [query.kql](query.kql) over
 
 Review the caller and source IPs before tuning `burst_window` and `minimum_requests`. The query groups delegated requests by user and app-only requests by service identity.
 
-## Limitations
+## What it misses
 
 Fixed KQL windows can split a burst at a boundary. The query counts attempts regardless of response status. Sigma matches a single request.

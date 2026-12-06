@@ -54,5 +54,89 @@
         ]
       }
     ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:05:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Add a domain-based partner to cross-tenant access setting",
+    "Result": "success",
+    "OperationName": "Add a domain-based partner to cross-tenant access setting",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Policy",
+        "modifiedProperties": [
+          {
+            "displayName": "isSyncAllowed",
+            "oldValue": null,
+            "newValue": "false"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:06:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Update a domain-based partner to cross-tenant access setting",
+    "Result": "success",
+    "OperationName": "Update a domain-based partner to cross-tenant access setting",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Policy",
+        "modifiedProperties": [
+          {
+            "displayName": "isSyncAllowed",
+            "oldValue": null,
+            "newValue": "false"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:07:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Reset the cross-tenant access default setting",
+    "Result": "success",
+    "OperationName": "Reset the cross-tenant access default setting",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Policy",
+        "modifiedProperties": [
+          {
+            "displayName": "isSyncAllowed",
+            "oldValue": null,
+            "newValue": "false"
+          }
+        ]
+      }
+    ]
   }
 ]

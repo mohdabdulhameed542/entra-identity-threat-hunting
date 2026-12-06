@@ -9,6 +9,9 @@ AuditLogs
 | where TimeGenerated >= ago(lookback) and Result =~ "success"
 | where OperationName in~ ("Add a partner to cross-tenant access setting",
     "Update a partner cross-tenant access setting", "Update the company default cross-tenant access setting",
+    "Add a domain-based partner to cross-tenant access setting",
+    "Update a domain-based partner to cross-tenant access setting",
+    "Reset the cross-tenant access default setting",
     "Create a partner cross-tenant identity sync setting", "Update a partner cross-tenant identity sync setting")
 | extend ActorId = tolower(coalesce(tostring(InitiatedBy.user.id),
     tostring(InitiatedBy.app.servicePrincipalId), tostring(InitiatedBy.app.appId)))
@@ -25,6 +28,9 @@ AuditLogs
     | summarize SyncEnabled = countif(NewFlag == true and OldFlag == false)
 )
 | where OperationName in~ ("Add a partner to cross-tenant access setting",
-    "Update a partner cross-tenant access setting", "Update the company default cross-tenant access setting")
+    "Update a partner cross-tenant access setting", "Update the company default cross-tenant access setting",
+    "Add a domain-based partner to cross-tenant access setting",
+    "Update a domain-based partner to cross-tenant access setting",
+    "Reset the cross-tenant access default setting")
     or SyncEnabled > 0
 | project TimeGenerated, AADTenantId, Id, OperationName, ActorId, InitiatedBy, TargetResources

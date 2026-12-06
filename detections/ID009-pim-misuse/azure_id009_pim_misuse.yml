@@ -28,7 +28,9 @@ detection:
       - "Application Administrator"
       - "Cloud Application Administrator"
   selection_permanent:
-    ActivityDisplayName: "Add member to role outside of PIM (permanent)"
+    ActivityDisplayName:
+      - "Add member to role outside of PIM (permanent)"
+      - "Add member to role in PIM completed (permanent)"
   condition: "selection_main and (selection_activation or selection_permanent)"
 falsepositives:
   - "Emergency administration, maintenance and approved permanent assignments."

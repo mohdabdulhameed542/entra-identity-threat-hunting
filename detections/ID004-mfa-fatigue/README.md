@@ -1,6 +1,6 @@
 # ID004 MFA failures followed by success
 
-By default, a successful interactive sign-in qualifies after at least five incomplete MFA attempts for the same user within the preceding hour.
+By default, a successful interactive sign-in qualifies after at least five attempts with result code 500121 for the same user within the preceding hour.
 
 ## Quickstart
 
@@ -12,4 +12,4 @@ Compare the failure and success IPs during triage. Tune `minimum_failures` and `
 
 ## Limitations
 
-The result codes cover incomplete MFA and can include errors without a delivered push. Sigma matches a single incomplete attempt.
+Result code 500121 means the user did not complete the MFA prompt, so it can also appear when no push was delivered. Sigma matches a single incomplete attempt.
