@@ -15,6 +15,6 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - ID004 counts only result code 500121, because 50074 is routine MFA interruption.
-- ID001 reads country from `LocationDetails` only, since `Location` on non-interactive sign-ins is a resource region.
+- ID001 takes country from `LocationDetails.countryOrRegion` and falls back to `Location` only for interactive sign-ins, since `Location` on non-interactive sign-ins is a resource region.
 - ID005 presents risky consent as related to T1528 without claiming token theft.
 - ID006 matches credential key IDs when both logs carry them and returns the earliest qualifying sign-in per change, service principal and IP address.

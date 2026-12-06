@@ -1,5 +1,5 @@
 id: ID009
-title: "Unusual PIM activation or permanent assignment outside PIM"
+title: "Unusual privileged role activation or permanent assignment"
 attack:
   - id: T1098.003
     name: Additional Cloud Roles

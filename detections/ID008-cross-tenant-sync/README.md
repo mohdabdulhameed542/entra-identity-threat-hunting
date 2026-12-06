@@ -12,4 +12,4 @@ Use lowercase Entra object IDs for authorized users and service principals in `a
 
 ## Limitations
 
-The KQL compares the old and new inbound flags and includes changes with missing actor IDs. Sigma matches sync operations in either direction, including updates that disable sync.
+For sync operations the KQL reads `isSyncAllowed` from the inbound user sync setting only. It flags a new value of `true` when the old value was `false` or could not be read, and `PreviousInboundSyncStates` shows an unreadable old value as `unknown` rather than as evidence that sync was off. Changes with missing actor IDs can also match. Sigma matches sync operations in either direction, including updates that disable sync.

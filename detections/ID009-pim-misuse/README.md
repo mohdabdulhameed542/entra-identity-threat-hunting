@@ -1,4 +1,4 @@
-# ID009 Unusual PIM activation or permanent assignment outside PIM
+# ID009 Unusual privileged role activation or permanent assignment
 
 The activation branch flags highly privileged roles activated after hours or by people with few prior activations. The other branch finds permanent directory role assignments, whether made outside PIM or completed as permanent in PIM, which can leave persistent administrative access.
 

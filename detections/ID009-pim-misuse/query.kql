@@ -1,5 +1,5 @@
-// Unusual PIM activation or permanent assignment outside PIM
-// Find rare or off-hours privileged activations and permanent directory role assignments outside PIM.
+// Unusual privileged role activation or permanent assignment
+// Find rare or off-hours privileged activations and permanent directory role assignments, whether made outside PIM or completed through PIM.
 // ATT&CK T1098.003
 // Table AuditLogs. Entra ID P2 or ID Governance for PIM and diagnostic export.
 // Emergency access, maintenance windows and newly eligible operators can match.

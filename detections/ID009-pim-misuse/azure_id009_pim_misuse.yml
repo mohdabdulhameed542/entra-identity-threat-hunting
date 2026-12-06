@@ -1,7 +1,7 @@
-title: "Entra Privileged Activation or Permanent Assignment Outside PIM"
+title: "Entra Privileged Role Activation or Permanent Assignment"
 id: "8240d42f-80be-45c5-94f2-1bdc8a327929"
 status: "experimental"
-description: "Successful activation of a sensitive directory role or permanent assignment outside PIM."
+description: "Successful PIM activation of a sensitive directory role, or a permanent directory role assignment made outside PIM or completed through PIM."
 references:
   - "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities"
   - "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-getting-started"

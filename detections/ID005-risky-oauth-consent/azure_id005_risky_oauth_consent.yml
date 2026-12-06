@@ -2,8 +2,9 @@ title: "Entra Risky Delegated or Tenant-wide Consent"
 id: "adba3e4d-6834-4289-bf53-08cf25a19641"
 status: "experimental"
 description: >-
-  Successful consent includes a high-risk delegated scope or applies to all principals.
-  The grant can precede token theft (related ATT&CK technique T1528).
+  Flags successful consent events whose modified properties mention a risky delegated scope
+  or AllPrincipals in either the old or new value. The KQL query checks the new grant and
+  separates newly added risky scopes from scopes already present.
 references:
   - "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs"
   - "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app"

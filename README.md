@@ -33,7 +33,7 @@ All hunts require diagnostic export to Log Analytics. Entra ID P1 covers most hu
 | [ID006 Application credential followed by sign-in from a new IP](detections/ID006-application-credential/README.md) | T1098.001 | `AuditLogs`, `AADServicePrincipalSignInLogs` | P1 |
 | [ID007 Primary refresh token access attempt](detections/ID007-prt-abuse/README.md) | T1528 | `AADUserRiskEvents` | P2 with Defender for Cloud Apps, or Microsoft 365 E5 with EMS E5; signal from Defender for Endpoint |
 | [ID008 Unapproved cross-tenant access and sync changes](detections/ID008-cross-tenant-sync/README.md) | T1136.003, T1484.002 | `AuditLogs` | P1. Access-setting branch applies wherever B2B is used; the sync branch needs cross-tenant synchronization, whose licensing varies by scenario |
-| [ID009 Unusual PIM activation or permanent assignment outside PIM](detections/ID009-pim-misuse/README.md) | T1098.003 | `AuditLogs` | P2 or ID Governance for PIM |
+| [ID009 Unusual privileged role activation or permanent assignment](detections/ID009-pim-misuse/README.md) | T1098.003 | `AuditLogs` | P2 or ID Governance for PIM |
 | [ID010 Microsoft Graph directory enumeration burst](detections/ID010-graph-reconnaissance/README.md) | T1087.004, T1069.003, T1526 | `MicrosoftGraphActivityLogs` | P1 |
 
 ### Log source setup
@@ -57,4 +57,4 @@ Sigma uses the Azure `signinlogs`, `auditlogs`, and `riskdetection` services. Th
 
 ## Limitations
 
-Local tests cover table schemas and single-event Sigma matches on synthetic data. Tune thresholds, allowlists, and hours for your tenant. Missing telemetry, short retention, and late risk events can reduce coverage.
+Local tests cover table schemas and single-event Sigma matches on synthetic data. The KQL has not been run against a live workspace. Tune thresholds, allowlists, and hours for your tenant. Missing telemetry, short retention, and late risk events can reduce coverage.
