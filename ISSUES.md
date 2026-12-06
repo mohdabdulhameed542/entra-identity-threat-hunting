@@ -19,7 +19,7 @@ Valid collection requests and look-alike single-resource paths need sample cover
 
 Label: `documentation`
 
-ID002, ID006 and ID009 state how many days of history their baselines need. The other hunts do not say how much searchable data their default lookback requires or what shorter retention does to their results; add that to each of their READMEs.
+ID002, ID004, ID006, ID007 and ID009 state how many days of history they need. The other hunts do not say how much searchable data their default lookback requires or what shorter retention does to their results; add that to each of their READMEs.
 
 ## Add consent scope look-alike samples for ID005
 
