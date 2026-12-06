@@ -1,0 +1,35 @@
+id: ID001
+title: "Token replay across countries or ASNs"
+attack:
+  - id: T1550.001
+    name: Application Access Token
+  - id: T1528
+    name: Steal Application Access Token
+tables:
+  - SigninLogs
+  - AADNonInteractiveUserSignInLogs
+licence: "Microsoft Entra ID P1 for KQL; Entra ID P2 for the Sigma risk signal; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - SignInLogs
+    - NonInteractiveUserSignInLogs
+sigma_table: SigninLogs
+vendor_values:
+  - value: "0"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+  - value: "Success"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs
+  - value: "anomalousToken"
+    column: RiskEventTypes_V2
+    source: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+references:
+  - https://learn.microsoft.com/en-us/security/operations/token-theft-playbook
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs
+  - https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-sample-queries
+  - https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+  - https://attack.mitre.org/techniques/T1550/001/
+  - https://attack.mitre.org/techniques/T1528/

@@ -1,0 +1,14 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T10:10:00Z",
+    "ActivityDateTime": "2026-12-05T09:10:00Z",
+    "DetectedDateTime": "2026-12-05T10:10:00Z",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "IpAddress": "198.51.100.10",
+    "RiskEventType": "attemptedPrtAccess",
+    "CorrelationId": "00000000-0000-0000-0000-000000000001",
+    "RiskLevel": "high",
+    "RiskState": "atRisk"
+  }
+]

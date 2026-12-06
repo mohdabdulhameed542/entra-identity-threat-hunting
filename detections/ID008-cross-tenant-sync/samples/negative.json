@@ -1,0 +1,58 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:03:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Update a partner cross-tenant identity sync setting",
+    "Result": "failure",
+    "OperationName": "Update a partner cross-tenant identity sync setting",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Policy",
+        "modifiedProperties": [
+          {
+            "displayName": "isSyncAllowed",
+            "oldValue": "false",
+            "newValue": "true"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:04:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Delete a partner cross-tenant identity sync setting",
+    "Result": "success",
+    "OperationName": "Delete a partner cross-tenant identity sync setting",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Policy",
+        "modifiedProperties": [
+          {
+            "displayName": "isSyncAllowed",
+            "oldValue": "true",
+            "newValue": "false"
+          }
+        ]
+      }
+    ]
+  }
+]

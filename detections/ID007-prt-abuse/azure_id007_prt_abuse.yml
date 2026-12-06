@@ -1,0 +1,23 @@
+title: "Entra Possible Primary Refresh Token Access"
+id: "9aadd247-1e93-4a16-b489-1968cb617ea7"
+status: "experimental"
+description: "Identity Protection reports a possible attempt to access a primary refresh token."
+references:
+  - "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks"
+  - "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserriskevents"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.credential-access"
+  - "attack.t1528"
+logsource:
+  product: "azure"
+  service: "riskdetection"
+  definition: "Route AADUserRiskEvents events to this log source."
+detection:
+  selection:
+    RiskEventType: "attemptedPrtAccess"
+  condition: "selection"
+falsepositives:
+  - "Authorized security testing or endpoint activity flagged by Identity Protection."
+level: "high"

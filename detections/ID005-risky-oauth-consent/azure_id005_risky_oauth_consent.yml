@@ -1,0 +1,27 @@
+title: "Entra Risky Delegated or Tenant-wide Consent"
+id: "adba3e4d-6834-4289-bf53-08cf25a19641"
+status: "experimental"
+description: "Successful consent includes a high-risk delegated scope or applies to all principals."
+references:
+  - "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs"
+  - "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.credential-access"
+  - "attack.t1528"
+logsource:
+  product: "azure"
+  service: "auditlogs"
+detection:
+  selection_consent:
+    ActivityDisplayName: "Consent to application"
+    Result: "success"
+  selection_scope:
+    TargetResources|re: '(?i)\bScope:[ \t]*(?:[^ \t,\]]+[ \t]+)*(?:Mail\.Read(?:Write)?|Files\.ReadWrite\.All|offline_access)(?:[ \t]|,|\])'
+  selection_tenant:
+    TargetResources|contains: "ConsentType: AllPrincipals"
+  condition: "selection_consent and (selection_scope or selection_tenant)"
+falsepositives:
+  - "Approved integrations with mail, file or offline access and tenant-wide grants."
+level: "high"

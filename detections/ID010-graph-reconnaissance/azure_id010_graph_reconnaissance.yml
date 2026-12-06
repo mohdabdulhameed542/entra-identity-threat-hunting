@@ -1,0 +1,26 @@
+title: "Microsoft Graph Directory Collection Request"
+id: "2466a948-9006-4b4a-a798-2a4620dc70ee"
+status: "experimental"
+description: "A GET request lists a Microsoft Graph directory collection."
+references:
+  - "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview"
+  - "https://learn.microsoft.com/en-us/graph/api/user-list"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.discovery"
+  - "attack.t1087.004"
+  - "attack.t1069.003"
+  - "attack.t1526"
+logsource:
+  product: "azure"
+  service: "microsoftgraphactivitylogs"
+  definition: "Route MicrosoftGraphActivityLogs events to this log source."
+detection:
+  selection:
+    RequestMethod: "GET"
+    RequestUri|re: "(?i)^(?:https?://[^/]+)?/(?:v1\\.0|beta)/(users|groups|serviceprincipals|directoryroles)/?(?:\\?|$)"
+  condition: "selection"
+falsepositives:
+  - "Inventory, provisioning and administrative scripts."
+level: "low"

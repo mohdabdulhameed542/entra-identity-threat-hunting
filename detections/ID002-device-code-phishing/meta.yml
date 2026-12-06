@@ -1,0 +1,28 @@
+id: ID002
+title: "Device code phishing"
+attack:
+  - id: T1566.002
+    name: Spearphishing Link
+  - id: T1528
+    name: Steal Application Access Token
+tables:
+  - SigninLogs
+licence: "Microsoft Entra ID P1; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - SignInLogs
+sigma_table: SigninLogs
+vendor_values:
+  - value: "deviceCode"
+    column: AuthenticationProtocol
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+  - value: "deviceCodeFlow"
+    column: OriginalTransferMethod
+    source: https://learn.microsoft.com/en-us/graph/api/resources/signin?view=graph-rest-beta
+references:
+  - https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+  - https://learn.microsoft.com/en-us/graph/api/resources/signin?view=graph-rest-beta
+  - https://attack.mitre.org/techniques/T1566/002/
+  - https://attack.mitre.org/techniques/T1528/

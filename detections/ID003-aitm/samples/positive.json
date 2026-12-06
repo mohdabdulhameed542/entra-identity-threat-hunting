@@ -1,0 +1,37 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:06:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "SessionId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "192.0.2.10",
+    "ResultType": "0",
+    "IsInteractive": true,
+    "CorrelationId": "00000000-0000-0000-0000-000000000000",
+    "AutonomousSystemNumber": "64496"
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:10:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "SessionId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "198.51.100.10",
+    "ResultType": "0",
+    "IsInteractive": false,
+    "Type": "AADNonInteractiveUserSignInLogs",
+    "CorrelationId": "00000000-0000-0000-0000-000000000001",
+    "AutonomousSystemNumber": "64497"
+  },
+  {
+    "TimeGenerated": "2026-12-05T10:00:00Z",
+    "ActivityDateTime": "2026-12-05T09:10:00Z",
+    "DetectedDateTime": "2026-12-05T10:00:00Z",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "IpAddress": "198.51.100.10",
+    "RiskEventType": "attackerinTheMiddle",
+    "CorrelationId": "00000000-0000-0000-0000-000000000001"
+  }
+]

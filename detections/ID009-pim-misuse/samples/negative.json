@@ -1,0 +1,70 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:27:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Add member to role completed (PIM activation)",
+    "Result": "success",
+    "Category": "RoleManagement",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "User",
+        "displayName": "Example operator",
+        "modifiedProperties": [
+          {
+            "displayName": "Role.DisplayName",
+            "oldValue": null,
+            "newValue": "\"Security Reader\""
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Role",
+        "displayName": "Security Reader"
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:28:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Add member to role in PIM completed (timebound)",
+    "Result": "success",
+    "Category": "RoleManagement",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "User",
+        "displayName": "Example operator",
+        "modifiedProperties": [
+          {
+            "displayName": "Role.DisplayName",
+            "oldValue": null,
+            "newValue": "\"Global Administrator\""
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "Role",
+        "displayName": "Global Administrator"
+      }
+    ]
+  }
+]

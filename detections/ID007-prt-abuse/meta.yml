@@ -1,0 +1,22 @@
+id: ID007
+title: "Primary refresh token access attempt"
+attack:
+  - id: T1528
+    name: Steal Application Access Token
+tables:
+  - AADUserRiskEvents
+licence: "Entra ID P2 with Defender for Cloud Apps, or Microsoft 365 E5 with EMS E5; signal comes from Defender for Endpoint; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - UserRiskEvents
+sigma_table: AADUserRiskEvents
+vendor_values:
+  - value: "attemptedPrtAccess"
+    column: RiskEventType
+    source: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+references:
+  - https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserriskevents
+  - https://learn.microsoft.com/en-us/security/operations/token-theft-playbook
+  - https://attack.mitre.org/techniques/T1528/

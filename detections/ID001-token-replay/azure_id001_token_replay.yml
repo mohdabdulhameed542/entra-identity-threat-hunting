@@ -1,0 +1,24 @@
+title: "Anomalous Token in Entra Sign-in"
+id: "fbdae299-3ddc-40dd-8f29-c96e3d5646b1"
+status: "experimental"
+description: "Anomalous token risk on a sign-in may indicate replay."
+references:
+  - "https://learn.microsoft.com/en-us/security/operations/token-theft-playbook"
+  - "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.credential-access"
+  - "attack.lateral-movement"
+  - "attack.t1550.001"
+  - "attack.t1528"
+logsource:
+  product: "azure"
+  service: "signinlogs"
+detection:
+  selection:
+    RiskEventTypes_V2|contains: "anomalousToken"
+  condition: "selection"
+falsepositives:
+  - "VPN egress changes, mobile roaming and inaccurate IP geolocation."
+level: "medium"

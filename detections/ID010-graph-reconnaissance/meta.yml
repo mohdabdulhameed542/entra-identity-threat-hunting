@@ -1,0 +1,48 @@
+id: ID010
+title: "Microsoft Graph directory enumeration burst"
+attack:
+  - id: T1087.004
+    name: Cloud Account
+  - id: T1069.003
+    name: Cloud Groups
+  - id: T1526
+    name: Cloud Service Discovery
+tables:
+  - MicrosoftGraphActivityLogs
+licence: "Microsoft Entra ID P1; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - MicrosoftGraphActivityLogs
+sigma_table: MicrosoftGraphActivityLogs
+vendor_values:
+  - value: "GET"
+    column: RequestMethod
+    source: https://learn.microsoft.com/en-us/graph/api/user-list
+  - value: "v1.0"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/use-the-api
+  - value: "beta"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/use-the-api
+  - value: "users"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/api/user-list
+  - value: "groups"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/api/group-list
+  - value: "servicePrincipals"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list
+  - value: "directoryRoles"
+    column: RequestUri
+    source: https://learn.microsoft.com/en-us/graph/api/directoryrole-list
+references:
+  - https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview
+  - https://learn.microsoft.com/en-us/graph/api/user-list
+  - https://learn.microsoft.com/en-us/graph/api/group-list
+  - https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list
+  - https://learn.microsoft.com/en-us/graph/api/directoryrole-list
+  - https://attack.mitre.org/techniques/T1087/004/
+  - https://attack.mitre.org/techniques/T1069/003/
+  - https://attack.mitre.org/techniques/T1526/

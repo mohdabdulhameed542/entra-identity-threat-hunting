@@ -1,0 +1,28 @@
+id: ID004
+title: "MFA failures followed by success"
+attack:
+  - id: T1621
+    name: Multi-Factor Authentication Request Generation
+tables:
+  - SigninLogs
+licence: "Microsoft Entra ID P1; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - SignInLogs
+sigma_table: SigninLogs
+vendor_values:
+  - value: "50074"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes
+  - value: "500121"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors
+  - value: "0"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+references:
+  - https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes
+  - https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors
+  - https://learn.microsoft.com/en-us/entra/architecture/security-operations-privileged-accounts
+  - https://attack.mitre.org/techniques/T1621/

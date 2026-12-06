@@ -1,0 +1,39 @@
+id: ID003
+title: "AiTM sign-in and session reuse"
+attack:
+  - id: T1557
+    name: Adversary-in-the-Middle
+  - id: T1550.001
+    name: Application Access Token
+tables:
+  - SigninLogs
+  - AADNonInteractiveUserSignInLogs
+  - AADUserRiskEvents
+licence: "Microsoft Entra ID P2; the attackerinTheMiddle detection lists Microsoft 365 E5 with EMS E5 and is raised from Defender for Cloud Apps data; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - SignInLogs
+    - NonInteractiveUserSignInLogs
+    - UserRiskEvents
+sigma_table: AADUserRiskEvents
+vendor_values:
+  - value: "0"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+  - value: "Success"
+    column: ResultType
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs
+  - value: "attackerinTheMiddle"
+    column: RiskEventType
+    source: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+  - value: "anomalousToken"
+    column: RiskEventType
+    source: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+references:
+  - https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+  - https://learn.microsoft.com/en-us/security/operations/token-theft-playbook
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserriskevents
+  - https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-sample-queries
+  - https://attack.mitre.org/techniques/T1557/
+  - https://attack.mitre.org/techniques/T1550/001/

@@ -1,0 +1,53 @@
+// Unusual PIM activation or permanent assignment outside PIM
+// Find rare or off-hours privileged activations and permanent directory role assignments outside PIM.
+// ATT&CK T1098.003
+// Table AuditLogs. Entra ID P2 or ID Governance for PIM and diagnostic export.
+// Emergency access, maintenance windows and newly eligible operators can match.
+let lookback = 1d;
+let baseline_window = 30d;
+let business_timezone = "UTC";
+let business_start_hour = 8;
+let business_end_hour = 18;
+let rare_activation_max = 1;
+let privileged_roles = dynamic(["global administrator", "privileged role administrator",
+    "privileged authentication administrator", "security administrator", "application administrator",
+    "cloud application administrator"]);
+let hunt_start = ago(lookback);
+let RoleEvents = materialize(
+    AuditLogs
+    | where TimeGenerated >= hunt_start - baseline_window and Result =~ "success"
+    | where Category =~ "RoleManagement"
+    | where ActivityDisplayName in~ ("Add member to role completed (PIM activation)",
+        "Add member to role outside of PIM (permanent)")
+    | mv-apply Target = TargetResources on (
+        mv-apply Property = Target.modifiedProperties on (
+            summarize ChangedRole = take_anyif(tostring(parse_json(tostring(Property.newValue))),
+                tostring(Property.displayName) =~ "Role.DisplayName")
+        )
+        | summarize
+            RoleTarget = take_anyif(tostring(Target.displayName), tostring(Target.type) =~ "Role"),
+            RoleFromChange = take_anyif(ChangedRole, isnotempty(ChangedRole)),
+            UserTarget = take_anyif(tostring(Target.id), tostring(Target.type) =~ "User")
+    )
+    | extend RoleName = coalesce(RoleTarget, RoleFromChange),
+        ActivatingUser = coalesce(UserTarget, tostring(InitiatedBy.user.id))
+    | project TimeGenerated, AADTenantId, Id, ActivityDisplayName, RoleName,
+        ActivatingUser, InitiatedBy, TargetResources
+);
+let PriorActivations =
+    RoleEvents
+    | where TimeGenerated < hunt_start and ActivityDisplayName =~ "Add member to role completed (PIM activation)"
+    | where isnotempty(ActivatingUser)
+    | summarize PriorCount = count() by AADTenantId, ActivatingUser;
+RoleEvents
+| where TimeGenerated >= hunt_start
+| join kind=leftouter PriorActivations on AADTenantId, ActivatingUser
+| extend LocalTime = datetime_utc_to_local(TimeGenerated, business_timezone),
+    PriorCount = coalesce(PriorCount, 0)
+| extend LocalHour = datetime_part("hour", LocalTime), LocalDay = dayofweek(LocalTime)
+| extend OutsideHours = LocalHour < business_start_hour or LocalHour >= business_end_hour
+    or LocalDay in (0d, 6d), RareActivator = isnotempty(ActivatingUser) and PriorCount <= rare_activation_max
+| where ActivityDisplayName =~ "Add member to role outside of PIM (permanent)"
+    or (tolower(RoleName) in (privileged_roles) and (OutsideHours or RareActivator))
+| project TimeGenerated, AADTenantId, Id, ActivityDisplayName, RoleName, ActivatingUser,
+    LocalTime, OutsideHours, PriorCount, RareActivator, InitiatedBy, TargetResources

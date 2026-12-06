@@ -1,0 +1,21 @@
+// Microsoft Graph directory enumeration burst
+// Count distinct Graph list requests against directory collections by user or app.
+// ATT&CK T1087.004, T1069.003, T1526
+// Table MicrosoftGraphActivityLogs. Entra ID P1 and diagnostic export.
+// Inventory tools, provisioning jobs and administrative scripts can match.
+let lookback = 1d;
+let burst_window = 5m;
+let minimum_requests = 30;
+let collection_uri = @"^(?:https?://[^/]+)?/(?:v1\.0|beta)/(users|groups|serviceprincipals|directoryroles)/?(?:\?|$)";
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(lookback) and RequestMethod =~ "GET" and isnotempty(RequestId)
+| extend Collection = extract(collection_uri, 1, tolower(RequestUri)),
+    ActorKind = case(isnotempty(UserId), "user", isnotempty(ServicePrincipalId), "service principal", "app"),
+    ActorId = coalesce(UserId, ServicePrincipalId, AppId)
+| where isnotempty(Collection) and isnotempty(ActorId)
+| summarize take_any(Collection, IPAddress)
+    by AadTenantId, ActorKind, ActorId, WindowStart = bin(TimeGenerated, burst_window), RequestId
+| summarize Requests = count(), Collections = make_set(Collection), SourceIps = make_set(IPAddress, 20)
+    by AadTenantId, ActorKind, ActorId, WindowStart
+| where Requests >= minimum_requests
+| order by Requests desc

@@ -1,0 +1,18 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:20:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Remove service principal credentials",
+    "Result": "success"
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:22:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000000",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "192.0.2.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000000"
+  }
+]

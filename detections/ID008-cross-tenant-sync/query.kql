@@ -1,0 +1,30 @@
+// Unapproved cross-tenant access and sync changes
+// Find partner additions, access updates and inbound sync enabled by an unapproved actor.
+// ATT&CK T1136.003, T1484.002
+// Table AuditLogs. Entra ID P1 and diagnostic export. Sync licensing depends on the sync scenario.
+// Approved partner onboarding and sync changes by new operators can match.
+let lookback = 1d;
+let approved_actor_ids = dynamic([]);
+AuditLogs
+| where TimeGenerated >= ago(lookback) and Result =~ "success"
+| where OperationName in~ ("Add a partner to cross-tenant access setting",
+    "Update a partner cross-tenant access setting", "Update the company default cross-tenant access setting",
+    "Create a partner cross-tenant identity sync setting", "Update a partner cross-tenant identity sync setting")
+| extend ActorId = tolower(coalesce(tostring(InitiatedBy.user.id),
+    tostring(InitiatedBy.app.servicePrincipalId), tostring(InitiatedBy.app.appId)))
+| where ActorId !in (approved_actor_ids)
+| mv-apply Target = TargetResources on (
+    mv-expand Property = Target.modifiedProperties
+    | extend NewSetting = parse_json(tostring(Property.newValue)),
+        OldSetting = parse_json(tostring(Property.oldValue))
+    | extend NewFlag = coalesce(tobool(NewSetting.userSyncInbound.isSyncAllowed),
+            tobool(NewSetting.isSyncAllowed),
+            iff(tostring(Property.displayName) in~ ("isSyncAllowed", "userSyncInbound"), tobool(NewSetting), bool(null))),
+        OldFlag = coalesce(tobool(OldSetting.userSyncInbound.isSyncAllowed),
+            tobool(OldSetting.isSyncAllowed), tobool(OldSetting), false)
+    | summarize SyncEnabled = countif(NewFlag == true and OldFlag == false)
+)
+| where OperationName in~ ("Add a partner to cross-tenant access setting",
+    "Update a partner cross-tenant access setting", "Update the company default cross-tenant access setting")
+    or SyncEnabled > 0
+| project TimeGenerated, AADTenantId, Id, OperationName, ActorId, InitiatedBy, TargetResources

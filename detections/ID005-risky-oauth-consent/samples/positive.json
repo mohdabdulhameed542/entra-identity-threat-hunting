@@ -1,0 +1,68 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:20:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Consent to application",
+    "Result": "success",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "ServicePrincipal",
+        "displayName": "Example app",
+        "modifiedProperties": [
+          {
+            "displayName": "ConsentContext.IsAdminConsent",
+            "oldValue": null,
+            "newValue": "\"False\""
+          },
+          {
+            "displayName": "ConsentAction.Permissions",
+            "oldValue": null,
+            "newValue": "\"[] => [[ConsentType: Principal, Scope: User.Read Mail.ReadWrite offline_access, CreatedDateTime: ]];\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:21:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Consent to application",
+    "Result": "success",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "ServicePrincipal",
+        "displayName": "Example app",
+        "modifiedProperties": [
+          {
+            "displayName": "ConsentContext.IsAdminConsent",
+            "oldValue": null,
+            "newValue": "\"True\""
+          },
+          {
+            "displayName": "ConsentAction.Permissions",
+            "oldValue": null,
+            "newValue": "\"[] => [[ConsentType: AllPrincipals, Scope: User.Read, CreatedDateTime: ]];\""
+          }
+        ]
+      }
+    ]
+  }
+]

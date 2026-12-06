@@ -1,0 +1,38 @@
+// AiTM sign-in and session reuse
+// Require successful interactive sign-in, session reuse across networks and related identity risk.
+// ATT&CK T1557, T1550.001
+// Tables SigninLogs, AADNonInteractiveUserSignInLogs, AADUserRiskEvents.
+// Entra ID P2 and diagnostic export. AiTM also needs Defender for Cloud Apps coverage.
+// VPN changes can coincide with anomalous token risk.
+let lookback = 2d;
+let replay_window = 30m;
+let FirstSignIns =
+    SigninLogs
+    | where TimeGenerated >= ago(lookback + replay_window) and ResultType == "0" and IsInteractive
+    | where isnotempty(UserId) and isnotempty(SessionId)
+    | project AADTenantId, UserId, SessionId, InitialTime = TimeGenerated,
+        InitialIp = IPAddress, InitialAsn = tolong(AutonomousSystemNumber),
+        InitialCorrelation = CorrelationId;
+let LaterSignIns =
+    union SigninLogs, AADNonInteractiveUserSignInLogs
+    | where TimeGenerated >= ago(lookback) and ResultType in~ ("0", "Success")
+    | where isnotempty(UserId) and isnotempty(SessionId)
+    | project AADTenantId, UserId, SessionId, TimeGenerated, IPAddress,
+        ReplayAsn = tolong(AutonomousSystemNumber), ReplayCorrelation = CorrelationId;
+let RiskEvents =
+    AADUserRiskEvents
+    | where TimeGenerated >= ago(lookback + replay_window)
+    | where RiskEventType in~ ("attackerinTheMiddle", "anomalousToken")
+    | where isnotempty(UserId) and isnotempty(CorrelationId)
+    | project UserId, CorrelationId, RiskEventType, RiskTime = ActivityDateTime, RiskId = Id;
+FirstSignIns
+| join kind=inner LaterSignIns on AADTenantId, UserId, SessionId
+| where TimeGenerated > InitialTime and TimeGenerated <= InitialTime + replay_window
+| where (isnotempty(InitialIp) and isnotempty(IPAddress) and InitialIp != IPAddress)
+    or (InitialAsn > 0 and ReplayAsn > 0 and InitialAsn != ReplayAsn)
+| mv-expand CorrelationId = pack_array(InitialCorrelation, ReplayCorrelation) to typeof(string)
+| where isnotempty(CorrelationId)
+| join kind=inner RiskEvents on UserId, CorrelationId
+| project TimeGenerated, AADTenantId, UserId, SessionId, InitialTime, InitialIp, IPAddress,
+    InitialAsn, ReplayAsn, CorrelationId, RiskEventType, RiskTime, RiskId
+| distinct *

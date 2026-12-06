@@ -1,0 +1,24 @@
+// MFA failures followed by success
+// Count incomplete MFA attempts in the hour before a successful interactive sign-in.
+// ATT&CK T1621
+// Table SigninLogs. Entra ID P1 and diagnostic export.
+// MFA enrollment, connectivity problems and user retries can produce the same sequence.
+let lookback = 1d;
+let failure_window = 1h;
+let minimum_failures = 5;
+let MfaFailures =
+    SigninLogs
+    | where TimeGenerated >= ago(lookback + failure_window) and IsInteractive
+    | where ResultType in ("50074", "500121") and isnotempty(UserId) and isnotempty(Id)
+    | project AADTenantId, UserId, FailureTime = TimeGenerated, FailureIp = IPAddress, FailureId = Id
+    | distinct *;
+SigninLogs
+| where TimeGenerated >= ago(lookback) and ResultType == "0" and IsInteractive
+| where isnotempty(UserId) and isnotempty(Id)
+| project TimeGenerated, AADTenantId, UserId, UserPrincipalName, IPAddress, Id
+| distinct *
+| join kind=inner MfaFailures on AADTenantId, UserId
+| where FailureTime < TimeGenerated and FailureTime >= TimeGenerated - failure_window
+| summarize Failures = count(), FirstFailure = min(FailureTime), LastFailure = max(FailureTime),
+    FailureIps = make_set(FailureIp, 20) by TimeGenerated, AADTenantId, UserId, UserPrincipalName, Id, IPAddress
+| where Failures >= minimum_failures

@@ -1,0 +1,62 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T08:30:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000000",
+    "ActivityDisplayName": "Add service principal credentials",
+    "Result": "success",
+    "InitiatedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "userPrincipalName": "operator@contoso.com",
+        "ipAddress": "192.0.2.80"
+      }
+    },
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000000",
+        "type": "ServicePrincipal",
+        "displayName": "Example app"
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:35:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "Id": "00000000-0000-0000-0000-000000000001",
+    "ActivityDisplayName": "Update application - Certificates and secrets management",
+    "Result": "success",
+    "TargetResources": [
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "type": "Application",
+        "displayName": "Example app",
+        "modifiedProperties": [
+          {
+            "displayName": "KeyDescription",
+            "oldValue": "[]",
+            "newValue": "[\"KeyIdentifier=00000000-0000-0000-0000-000000000003,KeyType=Password,KeyUsage=Verify,DisplayName=Example\"]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "TimeGenerated": "2026-12-05T08:40:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000000",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "203.0.113.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000003"
+  },
+  {
+    "TimeGenerated": "2026-12-04T08:40:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "AppId": "00000000-0000-0000-0000-000000000000",
+    "ServicePrincipalId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "192.0.2.20",
+    "ResultType": "0",
+    "ServicePrincipalCredentialKeyId": "00000000-0000-0000-0000-000000000000"
+  }
+]

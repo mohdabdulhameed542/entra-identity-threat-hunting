@@ -1,0 +1,25 @@
+[
+  {
+    "TimeGenerated": "2026-12-05T09:00:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "SessionId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "192.0.2.10",
+    "ResultType": "0",
+    "IsInteractive": true,
+    "AuthenticationProtocol": "deviceCode"
+  },
+  {
+    "TimeGenerated": "2026-12-05T09:01:00Z",
+    "AADTenantId": "00000000-0000-0000-0000-000000000000",
+    "UserId": "00000000-0000-0000-0000-000000000000",
+    "UserPrincipalName": "user@contoso.com",
+    "SessionId": "00000000-0000-0000-0000-000000000000",
+    "IPAddress": "192.0.2.10",
+    "ResultType": "0",
+    "IsInteractive": true,
+    "AuthenticationProtocol": "oAuth2",
+    "OriginalTransferMethod": "deviceCodeFlow"
+  }
+]

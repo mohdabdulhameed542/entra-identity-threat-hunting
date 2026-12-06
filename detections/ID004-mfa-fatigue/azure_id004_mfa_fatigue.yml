@@ -1,0 +1,25 @@
+title: "Entra MFA Challenge Failure"
+id: "cf401174-c2e1-4ee1-940f-bbc149f8e571"
+status: "experimental"
+description: "Interactive Entra sign-in reports an incomplete or failed MFA challenge."
+references:
+  - "https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes"
+  - "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.credential-access"
+  - "attack.t1621"
+logsource:
+  product: "azure"
+  service: "signinlogs"
+detection:
+  selection:
+    IsInteractive: true
+    ResultType:
+      - "50074"
+      - "500121"
+  condition: "selection"
+falsepositives:
+  - "MFA enrollment, user retries and connectivity problems."
+level: "medium"

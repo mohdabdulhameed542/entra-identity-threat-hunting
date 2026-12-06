@@ -1,0 +1,26 @@
+title: "Entra Device Code Authentication"
+id: "7a577b45-d9e5-4cac-acdd-1323c34c022b"
+status: "experimental"
+description: "Device code authentication or a sign-in from a session initiated by device code."
+references:
+  - "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
+  - "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.initial-access"
+  - "attack.credential-access"
+  - "attack.t1566.002"
+  - "attack.t1528"
+logsource:
+  product: "azure"
+  service: "signinlogs"
+detection:
+  selection_protocol:
+    AuthenticationProtocol: "deviceCode"
+  selection_transfer:
+    OriginalTransferMethod: "deviceCodeFlow"
+  condition: "1 of selection_*"
+falsepositives:
+  - "Approved command-line tools, device enrollment and shared devices."
+level: "medium"

@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: mypy --strict
+      - run: pytest
+      - run: >-
+          sigma check --file-pattern "azure_*.yml" --fail-on-issues --exclude number_as_string detections/
+          --exclude duplicate_filename --exclude filename_length
+          --exclude number_as_string detections/

@@ -1,0 +1,10 @@
+// Primary refresh token access attempt
+// Surface Identity Protection risk events for possible access to a primary refresh token.
+// ATT&CK T1528
+// Table AADUserRiskEvents. Entra ID P2, Defender for Endpoint and diagnostic export.
+// Validate against endpoint telemetry and authorized security testing.
+let lookback = 7d;
+AADUserRiskEvents
+| where TimeGenerated >= ago(lookback) and RiskEventType =~ "attemptedPrtAccess"
+| project TimeGenerated, ActivityDateTime, DetectedDateTime, UserId, UserPrincipalName,
+    IpAddress, RiskEventType, RiskLevel, RiskState, CorrelationId, Id

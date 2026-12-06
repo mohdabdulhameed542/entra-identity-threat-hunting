@@ -1,0 +1,35 @@
+title: "Entra Privileged Activation or Permanent Assignment Outside PIM"
+id: "8240d42f-80be-45c5-94f2-1bdc8a327929"
+status: "experimental"
+description: "Successful activation of a sensitive directory role or permanent assignment outside PIM."
+references:
+  - "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities"
+  - "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-getting-started"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.persistence"
+  - "attack.privilege-escalation"
+  - "attack.t1098.003"
+logsource:
+  product: "azure"
+  service: "auditlogs"
+detection:
+  selection_main:
+    Category: "RoleManagement"
+    Result: "success"
+  selection_activation:
+    ActivityDisplayName: "Add member to role completed (PIM activation)"
+    TargetResources|contains:
+      - "Global Administrator"
+      - "Privileged Role Administrator"
+      - "Privileged Authentication Administrator"
+      - "Security Administrator"
+      - "Application Administrator"
+      - "Cloud Application Administrator"
+  selection_permanent:
+    ActivityDisplayName: "Add member to role outside of PIM (permanent)"
+  condition: "selection_main and (selection_activation or selection_permanent)"
+falsepositives:
+  - "Emergency administration, maintenance and approved permanent assignments."
+level: "high"

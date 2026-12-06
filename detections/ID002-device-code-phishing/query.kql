@@ -1,0 +1,29 @@
+// Device code phishing
+// Find device code sign-ins and flag users who lack prior use in the baseline.
+// ATT&CK T1566.002, T1528
+// Table SigninLogs. Entra ID P1 and diagnostic export.
+// Command-line tools, shared devices and device enrollment can use this flow.
+let lookback = 1d;
+let baseline_window = 14d;
+let only_new_users = false;
+let hunt_start = ago(lookback);
+let DeviceCodeEvents = materialize(
+    SigninLogs
+    | where TimeGenerated >= hunt_start - baseline_window
+    | where AuthenticationProtocol =~ "deviceCode" or OriginalTransferMethod =~ "deviceCodeFlow"
+    | where isnotempty(UserId)
+    | project TimeGenerated, AADTenantId, UserId, UserPrincipalName, AppDisplayName,
+        IPAddress, AuthenticationProtocol, OriginalTransferMethod, ResultType
+);
+let PriorUse =
+    DeviceCodeEvents
+    | where TimeGenerated < hunt_start
+    | summarize BaselineEvents = count() by AADTenantId, UserId;
+DeviceCodeEvents
+| where TimeGenerated >= hunt_start
+| join kind=leftouter PriorUse on AADTenantId, UserId
+| extend BaselineEvents = coalesce(BaselineEvents, 0)
+| extend NewDeviceCodeUser = BaselineEvents == 0
+| where not(only_new_users) or NewDeviceCodeUser
+| project TimeGenerated, AADTenantId, UserId, UserPrincipalName, AppDisplayName, IPAddress,
+    AuthenticationProtocol, OriginalTransferMethod, ResultType, BaselineEvents, NewDeviceCodeUser

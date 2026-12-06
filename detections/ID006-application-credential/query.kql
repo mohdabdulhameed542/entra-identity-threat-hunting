@@ -1,0 +1,60 @@
+// Application credential followed by sign-in from a new IP
+// Link an application or service principal credential addition with a successful sign-in.
+// ATT&CK T1098.001
+// Tables AuditLogs, AADServicePrincipalSignInLogs. Entra ID P1 and diagnostic export.
+// Credential rotation and new deployment infrastructure can produce this sequence.
+let lookback = 2d;
+let followup_window = 24h;
+let ip_baseline = 14d;
+let hunt_start = ago(lookback);
+let CredentialChanges =
+    AuditLogs
+    | where TimeGenerated >= hunt_start and Result =~ "success"
+    | where ActivityDisplayName in~ ("Add service principal credentials",
+        "Update application - Certificates and secrets management")
+    | mv-expand Target = TargetResources
+    | mv-apply Property = Target.modifiedProperties on (
+        summarize AddedKeys = take_anyif(
+            set_difference(parse_json(tostring(Property.newValue)),
+                coalesce(parse_json(tostring(Property.oldValue)), dynamic([]))),
+            tostring(Property.displayName) =~ "KeyDescription")
+    )
+    | where ActivityDisplayName =~ "Add service principal credentials" or array_length(AddedKeys) > 0
+    | mv-apply Detail = AdditionalDetails on (
+        summarize ClientAppId = take_anyif(tostring(Detail.value), tostring(Detail.key) =~ "AppId")
+    )
+    | extend ClientAppId = tolower(ClientAppId), TargetId = tolower(tostring(Target.id)),
+        KeyIds = coalesce(extract_all(@"keyidentifier=([0-9a-f-]{36})", tolower(tostring(AddedKeys))), dynamic([]))
+    | mv-expand JoinId = array_concat(pack_array(TargetId, ClientAppId), KeyIds) to typeof(string)
+    | where isnotempty(JoinId)
+    | project AADTenantId, JoinId, TargetId, ClientAppId, KeyIds,
+        ChangeTime = TimeGenerated, ChangeId = Id, ActivityDisplayName, AddedKeys;
+let ServiceSignIns = materialize(
+    AADServicePrincipalSignInLogs
+    | where TimeGenerated >= hunt_start - ip_baseline
+    | where ResultType in~ ("0", "Success") and isnotempty(ServicePrincipalId) and isnotempty(IPAddress)
+    | project TimeGenerated, AADTenantId, IPAddress, AppId = tolower(AppId),
+        ServicePrincipalId = tolower(ServicePrincipalId),
+        ServicePrincipalCredentialKeyId = tolower(ServicePrincipalCredentialKeyId)
+);
+let FirstIpUse =
+    ServiceSignIns
+    | summarize FirstSeenIp = min(TimeGenerated) by AADTenantId, ServicePrincipalId, IPAddress;
+CredentialChanges
+| join kind=inner (
+    ServiceSignIns
+    | where TimeGenerated >= hunt_start
+    | mv-expand JoinId = pack_array(ServicePrincipalId, AppId, ServicePrincipalCredentialKeyId) to typeof(string)
+    | where isnotempty(JoinId)
+) on AADTenantId, JoinId
+| where TimeGenerated > ChangeTime and TimeGenerated <= ChangeTime + followup_window
+| where (ActivityDisplayName =~ "Add service principal credentials" and JoinId == TargetId
+        and JoinId == ServicePrincipalId)
+    or (JoinId == ClientAppId and JoinId == AppId)
+    or (JoinId == ServicePrincipalCredentialKeyId and JoinId in (KeyIds))
+| join kind=inner FirstIpUse on AADTenantId, ServicePrincipalId, IPAddress
+| where FirstSeenIp > ChangeTime
+| project TimeGenerated, AADTenantId, ChangeTime, ChangeId, ActivityDisplayName, AppId,
+    ServicePrincipalId, IPAddress, FirstSeenIp, ServicePrincipalCredentialKeyId,
+    CredentialKeyMatch = ServicePrincipalCredentialKeyId in (KeyIds), AddedKeys = tostring(AddedKeys)
+| distinct *

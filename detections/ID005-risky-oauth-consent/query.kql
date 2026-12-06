@@ -1,0 +1,30 @@
+// Risky OAuth consent
+// Find risky user-context delegated consent or administrator consent for all principals.
+// ATT&CK T1528
+// Table AuditLogs. Entra ID P1 and diagnostic export.
+// Approved integrations may need broad permissions or offline access.
+let lookback = 1d;
+let risky_scopes = dynamic(["mail.read", "mail.readwrite", "files.readwrite.all", "offline_access"]);
+let known_admin_ids = dynamic([]);
+AuditLogs
+| where TimeGenerated >= ago(lookback) and ActivityDisplayName =~ "Consent to application"
+| where Result =~ "success"
+| extend ActorId = tolower(tostring(InitiatedBy.user.id)),
+    Actor = tostring(InitiatedBy.user.userPrincipalName)
+| mv-expand Target = TargetResources
+| mv-apply Property = Target.modifiedProperties on (
+    summarize
+        Grant = take_anyif(tostring(parse_json(tostring(Property.newValue))),
+            tostring(Property.displayName) =~ "ConsentAction.Permissions"),
+        AdminConsent = take_anyif(tobool(parse_json(tostring(Property.newValue))),
+            tostring(Property.displayName) =~ "ConsentContext.IsAdminConsent")
+)
+| extend NewGrant = coalesce(extract(@"=>\s*(.*)", 1, Grant), Grant)
+| extend GrantType = extract(@"(?i)\bConsentType:\s*(Principal|AllPrincipals)\b", 1, NewGrant),
+    ScopeText = extract(@"(?i)\bScope:\s*([^,\]]+)", 1, NewGrant)
+| extend RiskyScopes = set_intersect(split(tolower(ScopeText), " "), risky_scopes)
+| where (AdminConsent == true and GrantType =~ "AllPrincipals")
+    or (AdminConsent == false and GrantType =~ "Principal" and array_length(RiskyScopes) > 0
+        and isnotempty(ActorId) and ActorId !in (known_admin_ids))
+| project TimeGenerated, AADTenantId, Id, Actor, ActorId, Application = tostring(Target.displayName),
+    AppObjectId = tostring(Target.id), AdminConsent, GrantType, ScopeText, RiskyScopes

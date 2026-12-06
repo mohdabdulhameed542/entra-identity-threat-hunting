@@ -1,0 +1,28 @@
+title: "Entra AiTM or Anomalous Token Risk"
+id: "ec1e31ea-b703-4aed-9ee3-e7478bad5ac2"
+status: "experimental"
+description: "An Identity Protection risk event reports AiTM or anomalous token activity."
+references:
+  - "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks"
+  - "https://learn.microsoft.com/en-us/security/operations/token-theft-playbook"
+author: "Project contributors"
+date: 2026-12-05
+tags:
+  - "attack.credential-access"
+  - "attack.collection"
+  - "attack.lateral-movement"
+  - "attack.t1557"
+  - "attack.t1550.001"
+logsource:
+  product: "azure"
+  service: "riskdetection"
+  definition: "Route AADUserRiskEvents events to this log source."
+detection:
+  selection:
+    RiskEventType:
+      - "attackerinTheMiddle"
+      - "anomalousToken"
+  condition: "selection"
+falsepositives:
+  - "Legitimate network transitions associated with anomalous token risk."
+level: "high"

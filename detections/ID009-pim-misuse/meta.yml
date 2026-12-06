@@ -1,0 +1,52 @@
+id: ID009
+title: "Unusual PIM activation or permanent assignment outside PIM"
+attack:
+  - id: T1098.003
+    name: Additional Cloud Roles
+tables:
+  - AuditLogs
+licence: "Microsoft Entra ID P2 or ID Governance for PIM; diagnostic export to Log Analytics"
+log_source_setup:
+  destination: Log Analytics
+  categories:
+    - AuditLogs
+sigma_table: AuditLogs
+vendor_values:
+  - value: "Add member to role completed (PIM activation)"
+    column: ActivityDisplayName
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+  - value: "Add member to role outside of PIM (permanent)"
+    column: ActivityDisplayName
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+  - value: "RoleManagement"
+    column: Category
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+  - value: "Role.DisplayName"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/architecture/security-operations-privileged-accounts
+  - value: "success"
+    column: Result
+    source: https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+  - value: "Global Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - value: "Privileged Role Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - value: "Privileged Authentication Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - value: "Security Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - value: "Application Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - value: "Cloud Application Administrator"
+    column: TargetResources
+    source: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+references:
+  - https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+  - https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-getting-started
+  - https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+  - https://attack.mitre.org/techniques/T1098/003/
